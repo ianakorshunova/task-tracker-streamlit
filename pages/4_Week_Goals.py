@@ -76,6 +76,11 @@ current_week_goals = [
     if str(goal["week_start"]) == str(week_start)
 ]
 
+# Show celebration after rerun
+if "goal_toast" in st.session_state:
+    message = st.session_state.pop("goal_toast")
+    st.toast(message, icon="🎉")
+
 if len(current_week_goals) == 0:
     st.info("No week goals yet. Add one from the sidebar.")
 else:
@@ -94,7 +99,12 @@ else:
 
             st.progress(progress_value)
 
-            if current_count >= target_count:
+            if current_count > target_count:
+                st.success(
+                    f"Overachiever! 🚀 {current_count - target_count} "
+                    "extra beyond your weekly goal!"
+                )
+            elif current_count == target_count:
                 st.success("Goal completed for this week 🎉")
 
             col1, col2, col3 = st.columns(3)
@@ -102,6 +112,19 @@ else:
             with col1:
                 if st.button("+1", key=f"increment_goal_{goal_id}", use_container_width=True):
                     increment_week_goal_in_db(goal_id, current_user_id)
+
+                    new_count = current_count + 1
+
+                    if new_count > target_count:
+                        st.session_state.goal_toast = (
+                            f"Overachiever! 🚀 {new_count - target_count} "
+                            "extra beyond your weekly goal!"
+                        )
+                    elif new_count == target_count:
+                        st.session_state.goal_toast = (
+                            "Goal achieved! 🎉 Amazing work!"
+                        )
+
                     st.rerun()
 
             with col2:
