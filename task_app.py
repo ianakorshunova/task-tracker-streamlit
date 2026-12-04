@@ -23,6 +23,12 @@ def run_task_tracker():
             st.session_state.user = get_or_create_demo_user()
         else:
             show_auth_screen()
+
+            st.caption(
+                "🔒 Private application for personal use only. "
+                "Public registration is disabled."
+            )
+
             st.stop()
 
     current_user_id = st.session_state.user["id"]
@@ -33,6 +39,7 @@ def run_task_tracker():
         st.info(
             "Demo Mode: you are using a shared demo workspace. "
             "Changes may be reset."
+            "Please do not enter personal or confidential information."
         )
 
     st.session_state.tasks = load_tasks_from_db(current_user_id)

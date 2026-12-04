@@ -97,56 +97,31 @@ def login_user(username, password):
 
 def show_auth_screen():
     st.title("Task Tracker")
+    st.subheader("Login")
 
-    auth_tab, register_tab = st.tabs(["Login", "Register"])
+    with st.form("login_form"):
+        username = st.text_input(
+            "Username",
+            key="login_username"
+        )
 
-    with auth_tab:
-        st.subheader("Login")
+        password = st.text_input(
+            "Password",
+            type="password",
+            key="login_password"
+        )
 
-        with st.form("login_form"):
-            username = st.text_input("Username", key="login_username")
-            password = st.text_input("Password", type="password", key="login_password")
-            submitted = st.form_submit_button("Login")
+        submitted = st.form_submit_button("Login")
 
-            if submitted:
-                if username.strip() == "" or password.strip() == "":
-                    st.error("Please enter username and password.")
+        if submitted:
+            if username.strip() == "" or password.strip() == "":
+                st.error("Please enter username and password.")
+            else:
+                user = login_user(username.strip(), password)
+
+                if user is None:
+                    st.error("Invalid username or password.")
                 else:
-                    user = login_user(username.strip(), password)
-
-                    if user is None:
-                        st.error("Invalid username or password.")
-                    else:
-                        st.session_state.user = user
-                        st.success(f"Welcome, {user['username']}!")
-                        st.rerun()
-
-    with register_tab:
-        st.subheader("Register")
-
-        with st.form("register_form"):
-            username = st.text_input("Username", key="register_username")
-            password = st.text_input("Password", type="password", key="register_password")
-            password_confirm = st.text_input(
-                "Confirm password",
-                type="password",
-                key="register_password_confirm",
-            )
-            submitted = st.form_submit_button("Create account")
-
-            if submitted:
-                if username.strip() == "" or password.strip() == "":
-                    st.error("Please enter username and password.")
-                elif password != password_confirm:
-                    st.error("Passwords do not match.")
-                else:
-                    try:
-                        user = create_user(username.strip(), password)
-                        st.session_state.user = {
-                            "id": user["id"],
-                            "username": user["username"],
-                        }
-                        st.success("Account created!")
-                        st.rerun()
-                    except Exception:
-                        st.error("Could not create account. Username may already exist.")
+                    st.session_state.user = user
+                    st.success(f"Welcome, {user['username']}!")
+                    st.rerun()
