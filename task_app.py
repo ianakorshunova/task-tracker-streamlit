@@ -38,7 +38,7 @@ def run_task_tracker():
     if IS_DEMO:
         st.info(
             "Demo Mode: you are using a shared demo workspace. "
-            "Changes may be reset."
+            "Changes may be reset. "
             "Please do not enter personal or confidential information."
         )
 

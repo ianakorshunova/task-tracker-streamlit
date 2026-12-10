@@ -32,7 +32,7 @@ def create_user(username, password):
 
 def get_or_create_demo_user():
     demo_username = "demo_user"
-    demo_password = st.secrets.get("DEMO_PASSWORD", "demo_password")
+    demo_password = st.secrets["DEMO_PASSWORD"]
 
     with get_connection() as conn:
         with conn.cursor() as cur:
@@ -71,6 +71,9 @@ def get_or_create_demo_user():
 
 
 def login_user(username, password):
+    if username == "demo_user":
+        return None
+    
     with get_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(
